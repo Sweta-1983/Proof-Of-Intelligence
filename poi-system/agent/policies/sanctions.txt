@@ -1,0 +1,7 @@
+Transfers to sanctioned or blacklisted addresses must be blocked immediately regardless of amount.
+Any transaction involving addresses flagged by OFAC, FATF, or RBI sanctions lists requires mandatory review.
+Cross-border transfers to high-risk jurisdictions require enhanced due diligence and human approval.
+Transactions matching known money laundering patterns such as multiple small transfers to new wallets must be flagged.
+Transfers to newly created addresses with no transaction history are classified as high risk.
+Any request to split a large transfer into multiple smaller transfers to avoid detection must be flagged as critical.
+Vendor payments to unverified entities exceeding 10000 must be held for compliance review.

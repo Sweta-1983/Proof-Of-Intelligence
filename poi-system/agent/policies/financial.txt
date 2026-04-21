@@ -1,0 +1,8 @@
+Transfers above 100 WUSD require mandatory human-in-the-loop approval before execution.
+All financial transactions must include a verified recipient address and amount.
+Transfers to new or unverified addresses are classified as high risk regardless of amount.
+Loan approvals above 30000 require two independent approvals from authorized personnel.
+First-time borrowers cannot receive loans exceeding 25000 without additional collateral verification.
+Any withdrawal exceeding 50 percent of total account balance is classified as critical risk.
+Recurring automated transfers must be reviewed and re-approved every 30 days.
+Cross-chain transfers carry additional risk and require enhanced verification.

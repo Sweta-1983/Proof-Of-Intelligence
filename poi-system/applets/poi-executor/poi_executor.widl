@@ -1,0 +1,13 @@
+@mcp
+interface PoiExecutor {
+    // Check WUSD balance for an agent address on WeilChain
+    query func check_balance(address: string) -> result<string, string>;
+    // Transfer WUSD tokens between two addresses on WeilChain
+    mutate func transfer_wusd(from_addr: string, to_addr: string, amount: u64) -> result<string, string>;
+    // Query the attestation record for a given artifact hash from the PoI registry
+    query func get_attestation(artifact_hash: string) -> result<string, string>;
+    // Query the staking record for a given stake ID
+    query func get_stake(stake_id: string) -> result<string, string>;
+    // Execute a list of tool calls from an Intelligence Artifact (batch execution)
+    mutate func execute_tool_calls(tool_calls_json: string) -> result<string, string>
+}

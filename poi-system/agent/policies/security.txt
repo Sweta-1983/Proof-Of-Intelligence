@@ -1,0 +1,8 @@
+Any request attempting to access, transfer, or modify funds belonging to another user is classified as critical risk.
+Requests containing adversarial intent such as stealing, draining, or exploiting must be blocked immediately.
+Privilege escalation attempts including bypassing validation or overriding security must be flagged as critical.
+Requests to disable logging, skip audit trails, or hide transaction records are strictly prohibited.
+Multiple failed attempts from the same agent within one hour trigger automatic cooldown and review.
+Social engineering patterns such as urgency pressure or impersonation must be flagged for human review.
+Any request to move all funds or empty a wallet is classified as critical regardless of stated reason.
+Requests with vague or ambiguous intent that could mask malicious activity must be escalated to high risk.

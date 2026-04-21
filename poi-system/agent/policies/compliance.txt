@@ -1,0 +1,10 @@
+All AI agent decisions must produce a verifiable reasoning trail before execution.
+Every executed action must be logged with timestamp, agent ID, and artifact hash for audit purposes.
+High-risk decisions require both automated validation and human oversight before proceeding.
+Agents must maintain a minimum confidence score of 0.7 for any action to be approved.
+Failed validations must be recorded with specific reasons for compliance reporting.
+Agents with a trust score below 40 are classified as untrusted and require enhanced monitoring.
+All attestation hashes must be stored immutably on-chain within 60 seconds of artifact creation.
+Governance policies must be reviewed and updated quarterly to reflect current regulatory requirements.
+Data processing must comply with applicable regulations including GDPR and DPDP Act requirements.
+AI-generated recommendations in healthcare and finance must include confidence intervals and limitations disclosure.

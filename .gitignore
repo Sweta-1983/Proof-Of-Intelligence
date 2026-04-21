@@ -1,0 +1,43 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.venv-win/
+venv/
+.chromadb
+
+# Node
+node_modules/
+dashboard/dist/
+
+# Rust
+**/target/
+Cargo.lock
+
+# WADK reference (not our code)
+wadk-ref/
+
+# Claude Code
+.claude/
+
+CLAUDE.md
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

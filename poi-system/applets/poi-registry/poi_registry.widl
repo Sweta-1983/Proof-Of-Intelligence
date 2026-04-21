@@ -1,0 +1,31 @@
+// PoI Registry Applet - On-chain attestation registry
+// Stores SHA-256 hashes of Intelligence Artifacts as immutable
+// attestation records on WeilChain for audit and verification.
+
+enum ExecutionStatus {
+    Pending,
+    Success,
+    Failed
+}
+
+record AttestationRecord {
+    agent_id: string,
+    artifact_hash: string,
+    timestamp: u64,
+    risk_category: string,
+    validation_passed: bool,
+    execution_status: ExecutionStatus
+}
+
+interface PoiRegistry {
+    mutate func submit_attestation(
+        agent_id: string,
+        artifact_hash: string,
+        risk_category: string,
+        validation_passed: bool
+    ) -> result<string, string>;
+    mutate func update_status(artifact_hash: string, status: ExecutionStatus) -> result<(), string>;
+    query func get_attestation(artifact_hash: string) -> result<AttestationRecord, string>;
+    query func get_agent_history(agent_id: string) -> result<list<AttestationRecord>, string>;
+    query func verify_artifact(artifact_hash: string) -> result<bool, string>
+}

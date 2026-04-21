@@ -1,0 +1,24 @@
+// PoI Staking Applet - WUSD stake/slash mechanism
+// Agents stake WUSD proportional to risk tier before execution.
+// Bad reasoning = slashed. Successful execution = released.
+enum StakeStatus {
+    Locked,
+    Released,
+    Slashed
+}
+
+record StakeRecord {
+    agent_id: string,
+    attestation_id: string,
+    amount: u64,
+    status: StakeStatus,
+    timestamp: u64
+}
+
+interface PoiStaking {
+    mutate func stake(agent_id: string, attestation_id: string, amount: u64) -> result<string, string>;
+    mutate func release(stake_id: string) -> result<(), string>;
+    mutate func slash(stake_id: string) -> result<(), string>;
+    query func get_stake(stake_id: string) -> result<StakeRecord, string>;
+    query func get_balance(agent_id: string) -> result<u64, string>
+}

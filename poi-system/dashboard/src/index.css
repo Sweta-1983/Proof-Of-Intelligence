@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --color-risk-low: #22c55e;
+  --color-risk-medium: #eab308;
+  --color-risk-high: #f97316;
+  --color-risk-critical: #ef4444;
+  --color-accent: #3b82f6;
+  --color-accent-2: #8b5cf6;
+}
+
+/* ── Dark theme (default) ──────────────────────────────────────────── */
+:root, .dark {
+  --bg-main: #0f172a;
+  --bg-card: rgba(30, 41, 59, 0.5);
+  --bg-input: #0f172a;
+  --bg-sidebar: rgba(15, 23, 42, 0.5);
+  --border-main: rgba(51, 65, 85, 0.5);
+  --border-divider: rgba(51, 65, 85, 0.3);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --scrollbar-thumb: #334155;
+}
+
+/* ── Light theme ───────────────────────────────────────────────────── */
+.light {
+  --bg-main: #f8fafc;
+  --bg-card: rgba(255, 255, 255, 0.8);
+  --bg-input: #ffffff;
+  --bg-sidebar: rgba(248, 250, 252, 0.9);
+  --border-main: rgba(226, 232, 240, 0.8);
+  --border-divider: rgba(226, 232, 240, 0.5);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #94a3b8;
+  --scrollbar-thumb: #cbd5e1;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg-main);
+  color: var(--text-primary);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", monospace;
+}
+
+/* ── Semantic utility classes ──────────────────────────────────────── */
+.card-bg {
+  background: var(--bg-card);
+  border: 1px solid var(--border-main);
+  backdrop-filter: blur(8px);
+}
+
+.input-bg {
+  background: var(--bg-input);
+}
+
+.sidebar-bg {
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border-main);
+}
+
+.border-divider {
+  border-color: var(--border-divider);
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* ── Light theme overrides for specific components ─────────────────── */
+.light .bg-slate-800\/50 { background: rgba(255,255,255,0.8); }
+.light .bg-slate-900\/50 { background: rgba(241,245,249,0.8); }
+.light .bg-slate-800\/30 { background: rgba(248,250,252,0.6); }
+.light .bg-slate-900 { background: #f1f5f9; }
+.light .bg-slate-900\/50 { background: rgba(241,245,249,0.8); }
+.light .border-slate-800 { border-color: #e2e8f0; }
+.light .border-slate-700\/50 { border-color: rgba(203,213,225,0.5); }
+.light .border-slate-700\/30 { border-color: rgba(203,213,225,0.3); }
+.light .border-slate-700 { border-color: #cbd5e1; }
+.light .border-slate-600\/30 { border-color: rgba(148,163,184,0.3); }
+.light .text-slate-100 { color: #0f172a; }
+.light .text-slate-200 { color: #1e293b; }
+.light .text-slate-300 { color: #334155; }
+.light .text-slate-400 { color: #64748b; }
+.light .text-slate-500 { color: #94a3b8; }
+.light .text-slate-600 { color: #94a3b8; }
+.light .bg-slate-700\/50 { background: rgba(226,232,240,0.5); }
+.light .bg-slate-700\/30 { background: rgba(226,232,240,0.3); }
+.light .bg-slate-700\/20 { background: rgba(226,232,240,0.2); }
+.light .hover\:bg-slate-700\/20:hover { background: rgba(226,232,240,0.3); }
+.light .hover\:bg-slate-800\/50:hover { background: rgba(241,245,249,0.8); }
+.light .divide-slate-700\/30 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(203,213,225,0.3); }
+.light .hover\:text-slate-200:hover { color: #1e293b; }
+.light .hover\:text-slate-300:hover { color: #334155; }
+.light .hover\:border-slate-600:hover { border-color: #94a3b8; }
+.light .placeholder\:text-slate-600::placeholder { color: #94a3b8; }
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+/* ── Animations ────────────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out forwards;
+}
+
+@keyframes step-complete {
+  from { transform: scale(0.95); }
+  to { transform: scale(1); }
+}
+.animate-step-complete {
+  animation: step-complete 0.3s ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(20px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+.animate-toast-in {
+  animation: toast-in 0.3s ease-out forwards;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out forwards;
+}
